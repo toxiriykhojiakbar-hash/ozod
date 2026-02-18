@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Контрольная работа — БСП</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- DaisyUI -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body class="bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 min-h-screen flex items-center justify-center p-4">
+
+<div class="w-full max-w-2xl bg-white rounded-3xl shadow-xl p-6 md:p-8">
+
+  <h1 class="text-2xl md:text-3xl font-bold text-center text-teal-700 mb-4">
+    Контрольная по теме БСП
+  </h1>
+
+  <div class="mb-5">
+    <progress id="progress" class="progress progress-accent w-full" value="0" max="100"></progress>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div id="resultBlock" class="hidden text-center mt-6">
+    <h2 class="text-xl font-bold text-teal-700 mb-3">Работа завершена 🎉</h2>
+    <p id="resultText" class="text-lg mb-4"></p>
+    <button onclick="restart()" class="btn btn-accent">Пройти снова</button>
+  </div>
+
+</div>
+
+<script>
+
+const questions = [
+{
+q: "1. Найдите бессоюзное сложное предложение:",
+a: [
+"Наступил вечер — стало прохладно.",
+"Наступил вечер, и стало прохладно.",
+"Когда наступил вечер, стало прохладно."
+],
+c: 0
+},
+{
+q: "2. В каком предложении выражено следствие?",
+a: [
+"Пошёл дождь — улицы опустели.",
+"Пошёл дождь, и улицы опустели.",
+"Когда пошёл дождь, улицы опустели."
+],
+c: 0
+},
+{
+q: "3. Где части разделены двоеточием?",
+a: [
+"Я понял: нужно действовать.",
+"Я понял — нужно действовать.",
+"Я понял, и нужно действовать."
+],
+c: 0
+},
+{
+q: "4. В каком предложении есть значение условия?",
+a: [
+"Будет тепло — поедем на природу.",
+"Будет тепло, и поедем на природу.",
+"Когда будет тепло, поедем."
+],
+c: 0
+},
+{
+q: "5. Что передаётся интонацией в БСП?",
+a: [
+"Смысловые отношения между частями",
+"Только эмоции",
+"Только порядок слов"
+],
+c: 0
+},
+{
+q: "6. Найдите предложение с противопоставлением:",
+a: [
+"Хотел сказать — промолчал.",
+"Хотел сказать, и промолчал.",
+"Когда хотел сказать, промолчал."
+],
+c: 0
+},
+{
+q: "7. Где используется запятая в БСП?",
+a: [
+"Солнце взошло, птицы запели.",
+"Солнце взошло и птицы запели.",
+"Когда солнце взошло, птицы запели."
+],
+c: 0
+},
+{
+q: "8. В каком предложении выражено быстрое действие?",
+a: [
+"Сверкнула молния — загремел гром.",
+"Сверкнула молния, и загремел гром.",
+"Когда сверкнула молния, загремел гром."
+],
+c: 0
+},
+{
+q: "9. БСП состоит из:",
+a: [
+"Нескольких простых предложений без союзов",
+"Одного сказуемого",
+"Одного подлежащего"
+],
+c: 0
+},
+{
+q: "10. Как соединяются части БСП?",
+a: [
+"Интонацией и знаками препинания",
+"Только союзами",
+"Только точкой"
+],
+c: 0
+}
+];
+
+let index = 0;
+let score = 0;
+
+function loadQuestion(){
+const quiz = document.getElementById("quiz");
+quiz.innerHTML = "";
+
+if(index >= questions.length){
+showResult();
+return;
+}
+
+const q = questions[index];
+
+const title = document.createElement("h2");
+title.className = "text-lg md:text-xl font-semibold mb-4 text-gray-800";
+title.textContent = q.q;
+quiz.appendChild(title);
+
+q.a.forEach((option, i)=>{
+const btn = document.createElement("button");
+btn.className = "btn btn-outline btn-accent w-full mb-3";
+btn.textContent = option;
+
+btn.onclick = ()=>{
+if(i === q.c) score++;
+index++;
+updateProgress();
+setTimeout(loadQuestion, 300);
+};
+
+quiz.appendChild(btn);
+});
+}
+
+function updateProgress(){
+document.getElementById("progress").value = (index/questions.length)*100;
+}
+
+function showResult(){
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("resultBlock").classList.remove("hidden");
+document.getElementById("resultText").textContent =
+`Ваш результат: ${score} из ${questions.length}`;
+}
+
+function restart(){
+index = 0;
+score = 0;
+document.getElementById("quiz").classList.remove("hidden");
+document.getElementById("resultBlock").classList.add("hidden");
+updateProgress();
+loadQuestion();
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
